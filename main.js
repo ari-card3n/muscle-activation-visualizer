@@ -928,16 +928,23 @@ animate();
 // WINDOW RESIZING
 // =====================================
 
-window.addEventListener('resize', () => {
+function resizeRenderer() {
 
-  camera.aspect =
-    window.innerWidth / window.innerHeight;
+  const isMobile = window.innerWidth <= 600;
 
+  const width = window.innerWidth;
+
+  const height = isMobile
+    ? window.innerHeight * 0.55
+    : window.innerHeight;
+
+  camera.aspect = width / height;
   camera.updateProjectionMatrix();
 
-  renderer.setSize(
-    window.innerWidth,
-    window.innerHeight
-  );
+  renderer.setSize(width, height);
 
-});
+}
+
+window.addEventListener("resize", resizeRenderer);
+
+resizeRenderer();

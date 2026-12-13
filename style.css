@@ -734,26 +734,40 @@ canvas {
   #legend {
     top: auto;
     bottom: 58px;
-    left: var(--panel-gap);
-    right: var(--panel-gap);
+    left: 8px;
+    right: 8px;
 
     width: auto;
     min-width: 0;
-    max-height: 24dvh;
+    max-height: none;
 
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 4px;
+    align-items: center;
+    gap: 4px 8px;
 
-    padding: 8px;
+    padding: 10px;
+    overflow: visible;
+  }
+
+  #legend > p {
+    grid-column: 1 / -1;
+    font-size: 12px !important;
+    line-height: 1.4;
+    text-align: center;
+    margin: 0 0 6px;
   }
 
   .legend-item,
   .practice-legend-item {
-    font-size: 12px;
-    padding: 7px;
+    width: 100%;
+    min-width: 0;
+    min-height: 34px;
+
+    font-size: 13px;
+    padding: 6px 8px;
     margin: 0;
-    min-height: 36px;
+    gap: 8px;
   }
 
   .color-swatch {
@@ -761,12 +775,14 @@ canvas {
     height: 12px;
   }
 
-  /* Hide the role description to save space */
+  .practice-legend-item[data-role="erase"] {
+    grid-column: 1 / -1;
+    justify-content: center;
+  }
 
   #role-description {
     display: none;
   }
-
   /* Muscle information */
 
   #muscle-info {
@@ -935,4 +951,102 @@ body.guide-page {
     margin: 0 8px 16px;
     padding: 12px;
   }
+}
+
+/* =====================================
+   MOBILE EXERCISE ATLAS
+   ===================================== */
+
+@media (max-width: 600px) {
+
+  body.atlas-page {
+    height: auto;
+    min-height: 100dvh;
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    padding-top: calc(var(--navbar-height) + 8px);
+
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .atlas-page #exercise-panel {
+    position: relative;
+
+    top: auto;
+    left: auto;
+    right: auto;
+
+    width: calc(100% - 16px);
+    max-width: none;
+    max-height: none;
+
+    margin: 0 8px;
+    overflow: visible;
+
+    order: 1;
+  }
+
+  .atlas-page #exercise-video-player {
+    width: 100%;
+    height: auto;
+    max-height: none;
+    aspect-ratio: 16 / 9;
+  }
+
+  .atlas-page canvas {
+    position: relative;
+
+    width: 100% !important;
+    height: 55dvh !important;
+
+    flex-shrink: 0;
+    order: 2;
+  }
+
+  .atlas-page #muscle-info {
+    position: relative;
+
+    top: auto;
+    bottom: auto;
+    left: auto;
+
+    width: calc(100% - 16px);
+    max-width: none;
+    max-height: none;
+
+    margin: 0 8px;
+    overflow: visible;
+
+    order: 3;
+  }
+
+  .atlas-page #legend {
+    position: relative;
+
+    top: auto;
+    bottom: auto;
+    left: auto;
+    right: auto;
+
+    width: calc(100% - 16px);
+    margin: 0 8px;
+
+    order: 4;
+  }
+
+  .atlas-page #blue-mode-button {
+    position: relative;
+
+    bottom: auto;
+    right: auto;
+
+    align-self: flex-end;
+    margin: 0 8px 12px;
+
+    order: 5;
+  }
+
 }
