@@ -4,6 +4,7 @@ import { OrbitControls } from
   'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from
   'three/addons/loaders/GLTFLoader.js';
+import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 
 import { exercises } from './exercises.js';
 
@@ -64,10 +65,14 @@ controls.enableDamping = true;
 
 let model = null;
 
+const dracoLoader = new DRACOLoader();
+dracoLoader.setDecoderPath('https://www.gstatic.com/draco/v1/decoders/');
+
 const loader = new GLTFLoader();
+loader.setDRACOLoader(dracoLoader);
 
 loader.load(
-  './myology.glb',
+  './myology-new.glb',
 
   (gltf) => {
 
