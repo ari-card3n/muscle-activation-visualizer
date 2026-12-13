@@ -302,5 +302,23 @@ export const exercises = {
     ],
     video: "./exercise_videos/hipAdductor.mp4",
     videoCredit: "Modified from original video by FitnessScape on YouTube: https://www.youtube.com/watch?v=qKdCaPe7RDY. Licensed by Creative Commons."
+  },
+
+  "Calf Raise": {
+    agonists: [
+      "Gastrocnemius"
+    ],
+    antagonists: [
+      "Tibialis anterior"
+    ],
+    synergists: [
+      "Soleus"
+    ],
+    stabilizers: [
+      "Abdominals",
+      "Hip abductors"
+    ],
+    video: "./exercise_videos/calfRaise.mp4",
+    videoCredit: "Modified from original video by Fit Drona on YouTube: youtube.com/watch?v=6J8n6MeAb-4. Licensed by Creative Commons."
   }
 };

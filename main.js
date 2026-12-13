@@ -534,7 +534,8 @@ function formatMuscleName(name) {
     "flexor pollicis longus": "Wrist flexors",
     "extensor carpi radialis brevis": "Wrist extensors",
     "extensor carpi radialis longus": "Wrist extensors",
-    "serratus anterior muscle": "Serratus anterior"
+    "serratus anterior muscle": "Serratus anterior",
+    "tibialis anterior muscle": "Tibialis anterior"
   };
 
   if (formattedName.toLowerCase().includes("pectoralis")) {
