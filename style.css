@@ -1050,3 +1050,24 @@ body.guide-page {
   }
 
 }
+
+@media (max-width: 600px) {
+  html:has(body.atlas-page),
+  html:has(body.guide-page) {
+    height: auto;
+    min-height: 100%;
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+
+  body.atlas-page,
+  body.guide-page {
+    height: auto;
+    min-height: 100dvh;
+    overflow: visible;
+  }
+
+  .atlas-page canvas {
+    touch-action: none;
+  }
+}
