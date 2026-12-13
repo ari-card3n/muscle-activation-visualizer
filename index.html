@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+  <title>Muscle Activation Visualizer</title>
+
+
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"
+    }
+  }
+  </script>
+  <script type="module" crossorigin src="/muscle-activation-visualizer/assets/main-C9O33oHG.js"></script>
+  <link rel="modulepreload" crossorigin href="/muscle-activation-visualizer/assets/exercises-DspeOPAR.js">
+  <link rel="stylesheet" crossorigin href="/muscle-activation-visualizer/assets/style-BwZb0caf.css">
+</head>
+
+<body>
+  <nav class="navbar">
+    <a href="guide.html">Muscle Roles</a>
+    <a href="index.html" class="active">Exercise Atlas</a>
+    <a href="practice.html">Practice Questions</a>
+  </nav>
+  <div id="muscle-info">
+    <h6>Selected Muscle</h6>
+    <p id="muscle-name">Click on the model to select!</p>
+  </div>
+
+  <div id="exercise-panel">
+    <label for="exercise-select">Select Exercise:</label>
+    <select id="exercise-select">
+      <option value="">None</option>
+    </select>
+    <div id="exercise-video">
+      <video
+        id="exercise-video-player"
+        autoplay
+        muted
+        loop
+        playsinline
+        controls
+      ></video>
+    </div>
+    <div id="video-credit"></div>
+  </div>
+
+  <button id="blue-mode-button" type="button" aria-pressed="false">
+    Blue Mode: OFF
+  </button>
+
+  <div id="legend">
+    <p style="font-weight: bold; font-size:18px;">Legend:</p>
+
+    <div class="legend-item">
+      <span class="color-swatch" id="swatch-agonists"></span>
+      <span>Agonists</span>
+    </div>
+
+    <div class="legend-item">
+      <span class="color-swatch" id="swatch-antagonists"></span>
+      <span>Antagonists</span>
+    </div>
+
+    <div class="legend-item">
+      <span class="color-swatch" id="swatch-synergists"></span>
+      <span>Synergists</span>
+    </div>
+
+    <div class="legend-item">
+      <span class="color-swatch" id="swatch-stabilizers"></span>
+      <span>Stabilizers</span>
+    </div>
+  </div>
+
+
+</body>
+</html>
