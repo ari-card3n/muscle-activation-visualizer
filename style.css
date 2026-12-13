@@ -417,3 +417,522 @@ canvas {
   background: #444;
   border-color: #aaa;
 }
+
+
+/* =====================================
+   RESPONSIVE BASE STYLES
+   ===================================== */
+
+:root {
+  --navbar-height: 60px;
+  --panel-gap: clamp(10px, 1.5vw, 20px);
+  --panel-top: calc(var(--navbar-height) + var(--panel-gap));
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+body {
+  font-family: Arial, sans-serif;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Navigation */
+
+.navbar {
+  height: var(--navbar-height);
+  gap: clamp(12px, 2vw, 30px);
+  padding: 0 var(--panel-gap);
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+.navbar a {
+  font-size: clamp(16px, 1.8vw, 25px);
+  flex-shrink: 0;
+}
+
+/* Exercise panel */
+
+#exercise-panel {
+  top: var(--panel-top);
+  left: var(--panel-gap);
+
+  width: clamp(260px, 32vw, 600px);
+  max-height: 48dvh;
+
+  padding: clamp(10px, 1vw, 15px);
+  overflow-y: auto;
+}
+
+#exercise-select {
+  width: 100%;
+  max-width: 100%;
+}
+
+#exercise-video-player {
+  width: 100%;
+  max-height: 30dvh;
+}
+
+/* Quiz panel */
+
+#quiz-panel {
+  top: var(--panel-top);
+  left: var(--panel-gap);
+
+  width: clamp(260px, 28vw, 420px);
+  max-width: calc(100vw - 2 * var(--panel-gap));
+  max-height: 48dvh;
+
+  padding: clamp(10px, 1vw, 16px);
+  overflow-y: auto;
+}
+
+#quiz-question {
+  font-size: clamp(14px, 1.2vw, 17px);
+  margin-bottom: 10px;
+}
+
+#quiz-hint {
+  font-size: clamp(12px, 1vw, 14px);
+}
+
+#quiz-buttons {
+  flex-wrap: wrap;
+}
+
+#quiz-buttons button,
+#quiz-mode-button {
+  font-size: clamp(12px, 1vw, 13px);
+}
+
+#quiz-feedback {
+  font-size: clamp(13px, 1.1vw, 15px);
+}
+
+.quiz-answer-details {
+  font-size: clamp(12px, 1vw, 14px);
+  overflow-wrap: anywhere;
+}
+
+/* Muscle information panel */
+
+#muscle-info {
+  top: auto;
+  bottom: var(--panel-gap);
+  left: var(--panel-gap);
+
+  width: fit-content;
+  max-width: min(32vw, 600px);
+  max-height: 30dvh;
+
+  padding: clamp(10px, 1.2vw, 20px);
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+
+  pointer-events: auto;
+}
+
+#muscle-name {
+  font-size: clamp(14px, 1.3vw, 18px);
+}
+
+.muscle-subtitle {
+  font-size: clamp(12px, 1.1vw, 16px);
+}
+
+/* Legend */
+
+#legend {
+  top: var(--panel-top);
+  right: var(--panel-gap);
+
+  width: clamp(180px, 20vw, 400px);
+
+  max-height: calc(
+    100dvh - var(--panel-top) - 85px
+  );
+
+  padding: clamp(10px, 1.2vw, 20px);
+  overflow-y: auto;
+}
+
+.legend-item,
+.practice-legend-item {
+  font-size: clamp(12px, 1.1vw, 16px);
+  gap: clamp(5px, 0.7vw, 10px);
+}
+
+#role-description {
+  width: 100%;
+  max-width: 100%;
+}
+
+#role-description-title {
+  font-size: clamp(13px, 1.1vw, 16px);
+}
+
+#role-description-text {
+  font-size: clamp(12px, 1vw, 14px);
+}
+
+/* Blue Mode button */
+
+#blue-mode-button {
+  bottom: var(--panel-gap);
+  right: var(--panel-gap);
+
+  font-size: clamp(12px, 1vw, 14px);
+  padding: clamp(8px, 1vw, 12px)
+           clamp(10px, 1.2vw, 18px);
+}
+
+/* Panel scrollbars */
+
+#quiz-panel,
+#exercise-panel,
+#muscle-info,
+#legend {
+  scrollbar-width: thin;
+  scrollbar-color: #555 #222;
+}
+
+/* =====================================
+   TABLETS AND SMALL LAPTOPS
+   ===================================== */
+
+@media (max-width: 1024px) {
+
+  :root {
+    --navbar-height: 55px;
+    --panel-gap: 12px;
+  }
+
+  #exercise-panel,
+  #quiz-panel {
+    width: 32vw;
+    min-width: 220px;
+  }
+
+  #legend {
+    width: 23vw;
+    min-width: 165px;
+    padding: 10px;
+  }
+
+  #muscle-info {
+    max-width: 35vw;
+    padding: 12px;
+  }
+
+  .legend-item,
+  .practice-legend-item {
+    padding: 6px;
+    font-size: 13px;
+  }
+
+  #role-description {
+    padding: 8px;
+  }
+
+  #role-description-text {
+    font-size: 12px;
+  }
+
+  #quiz-buttons button {
+    padding: 8px 10px;
+  }
+
+  #quiz-mode-button {
+    margin-bottom: 10px;
+  }
+
+}
+
+/* =====================================
+   MOBILE PHONES
+   ===================================== */
+
+@media (max-width: 600px) {
+
+  :root {
+    --navbar-height: 48px;
+    --panel-gap: 8px;
+  }
+
+  .navbar {
+    gap: 16px;
+    padding: 0 12px;
+  }
+
+  .navbar a {
+    font-size: 16px;
+  }
+
+  /* Full-width top panels */
+
+  #exercise-panel,
+  #quiz-panel {
+    top: var(--panel-top);
+    left: var(--panel-gap);
+    right: var(--panel-gap);
+
+    width: auto;
+    min-width: 0;
+    max-width: none;
+    max-height: 28dvh;
+
+    padding: 10px;
+  }
+
+  #exercise-video-player {
+    max-height: 15dvh;
+  }
+
+  #quiz-question {
+    font-size: 14px;
+    line-height: 1.4;
+    margin-bottom: 6px;
+  }
+
+  #quiz-hint {
+    font-size: 12px;
+    margin-bottom: 8px;
+  }
+
+  #quiz-mode-button {
+    margin-bottom: 8px;
+    padding: 6px 10px;
+  }
+
+  #quiz-feedback {
+    margin-top: 8px;
+    font-size: 13px;
+  }
+
+  .quiz-answer-details {
+    font-size: 12px;
+  }
+
+  /* Move the legend to the bottom */
+
+  #legend {
+    top: auto;
+    bottom: 58px;
+    left: var(--panel-gap);
+    right: var(--panel-gap);
+
+    width: auto;
+    min-width: 0;
+    max-height: 24dvh;
+
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px;
+
+    padding: 8px;
+  }
+
+  .legend-item,
+  .practice-legend-item {
+    font-size: 12px;
+    padding: 7px;
+    margin: 0;
+    min-height: 36px;
+  }
+
+  .color-swatch {
+    width: 12px;
+    height: 12px;
+  }
+
+  /* Hide the role description to save space */
+
+  #role-description {
+    display: none;
+  }
+
+  /* Muscle information */
+
+  #muscle-info {
+    top: auto;
+    bottom: calc(24dvh + 66px);
+    left: var(--panel-gap);
+
+    width: fit-content;
+    max-width: calc(100vw - 2 * var(--panel-gap));
+    max-height: 12dvh;
+
+    padding: 8px 10px;
+  }
+
+  #muscle-info h2,
+  #muscle-info h3,
+  #muscle-info h4,
+  #muscle-info h5,
+  #muscle-info h6 {
+    font-size: 12px;
+    margin-bottom: 4px;
+  }
+
+  #muscle-name {
+    font-size: 14px;
+  }
+
+  .muscle-subtitle {
+    font-size: 11px;
+  }
+
+  /* Blue Mode button */
+
+  #blue-mode-button {
+    bottom: 8px;
+    right: 8px;
+    font-size: 12px;
+    padding: 10px 12px;
+  }
+
+}
+
+/* =====================================
+   SHORT SCREENS / LANDSCAPE
+   ===================================== */
+
+@media (max-height: 550px) and (min-width: 601px) {
+
+  :root {
+    --navbar-height: 42px;
+    --panel-gap: 8px;
+  }
+
+  .navbar a {
+    font-size: 16px;
+  }
+
+  #exercise-panel,
+  #quiz-panel {
+    max-height: 45dvh;
+    padding: 8px;
+  }
+
+  #legend {
+    padding: 8px;
+    max-height: calc(100dvh - 110px);
+  }
+
+  #role-description {
+    display: none;
+  }
+
+  #muscle-info {
+    max-height: 25dvh;
+    padding: 8px;
+  }
+
+  .legend-item,
+  .practice-legend-item {
+    font-size: 12px;
+    padding: 4px 6px;
+  }
+
+  #blue-mode-button {
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+
+}
+
+/* Practice page muscle information - desktop */
+@media (min-width: 1025px) {
+
+  #muscle-info.practice-muscle-info {
+    top: auto;
+    bottom: var(--panel-gap);
+    left: var(--panel-gap);
+
+    width: fit-content;
+    max-width: 320px;
+
+    height: fit-content;
+    max-height: 25dvh;
+
+    padding: 12px 16px;
+    overflow-y: auto;
+  }
+
+  .practice-muscle-info .muscle-subtitle {
+    font-size: 14px;
+    line-height: 1.4;
+    overflow-wrap: break-word;
+  }
+
+}
+/* =====================================
+   MUSCLE ROLES GUIDE PAGE
+   ===================================== */
+
+body.guide-page {
+  overflow-y: auto;
+  padding-top: calc(var(--navbar-height) + 20px);
+}
+
+#muscle-info.guide-panel {
+  position: relative;
+
+  top: auto;
+  bottom: auto;
+  left: auto;
+  right: auto;
+
+  width: calc(100% - 20px);
+  max-width: none;
+
+  height: auto;
+  max-height: none;
+
+  margin: 0 10px 20px;
+  padding: 15px;
+
+  text-align: left;
+
+  overflow: visible;
+  pointer-events: auto;
+}
+
+.guide-panel h2,
+.guide-panel h3,
+.guide-panel h4,
+.guide-panel h5 {
+  font-size: clamp(16px, 1.3vw, 20px) !important;
+  margin: 0 0 8px;
+}
+
+.guide-panel p {
+  font-size: clamp(13px, 1.1vw, 16px);
+  line-height: 1.5;
+  margin: 0 0 20px;
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  #muscle-info.guide-panel {
+    width: calc(100% - 16px);
+    margin: 0 8px 16px;
+    padding: 12px;
+  }
+}
