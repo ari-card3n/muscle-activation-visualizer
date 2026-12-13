@@ -1,0 +1,101 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+  <title>Muscle Activation Visualizer</title>
+
+  <link rel="stylesheet" href="./style.css">
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+
+<body>
+  <nav class="navbar">
+    <a href="guide.html">Muscle Roles</a>
+    <a href="index.html">Exercise Atlas</a>
+    <a href="practice.html" class="active">Practice Questions</a>
+  </nav>
+  <div id="muscle-info" style="top: 400px;">
+    <h6>Selected Muscle</h6>
+    <p id="muscle-name">Click on the model to select!</p>
+  </div>
+
+  <button id="blue-mode-button" type="button" aria-pressed="false">
+    Blue Mode: OFF
+  </button>
+
+  <div id="legend">
+    <p style="font-weight: bold; font-size: 18px;">Click a role name to highlight appropriate muscles!</p>
+
+    <button class="practice-legend-item" data-role="agonists">
+      <span class="color-swatch" id="swatch-agonists"></span>
+      <span>Agonists</span>
+    </button>
+
+    <button class="practice-legend-item" data-role="antagonists">
+      <span class="color-swatch" id="swatch-antagonists"></span>
+      <span>Antagonists</span>
+    </button>
+
+    <button class="practice-legend-item" data-role="synergists">
+      <span class="color-swatch" id="swatch-synergists"></span>
+      <span>Synergists</span>
+    </button>
+
+    <button class="practice-legend-item" data-role="stabilizers">
+      <span class="color-swatch" id="swatch-stabilizers"></span>
+      <span>Stabilizers</span>
+    </button>
+
+    <button type="button" class="practice-legend-item" data-role="erase">
+      <span class="color-swatch erase-swatch">
+        <i data-lucide="eraser"></i>
+      </span>
+      <span>Erase</span>
+    </button>
+
+    <div id="role-description">
+      <div id="role-description-title"></div>
+      <div id="role-description-text"></div>
+    </div>
+  </div>
+  
+  <div id="quiz-panel">
+
+    <button id="quiz-mode-button" type="button">
+      Current Quiz Mode: Single Role
+    </button>
+
+    <div id="quiz-question"></div>
+
+    <div id="quiz-hint"></div>
+
+    <div id="quiz-buttons">
+      <button id="submit-answer">Check Answer</button>
+      <button id="next-question">Next Question</button>
+    </div>
+
+    <div id="quiz-feedback" aria-live="polite"></div>
+
+  </div>
+
+  <script type="module" src="./practice.js"></script>
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+      lucide.createIcons();
+  </script>
+
+</body>
+</html>
