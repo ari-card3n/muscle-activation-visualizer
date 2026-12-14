@@ -247,7 +247,7 @@ canvas {
   width: 14px;
   height: 14px;
   flex-shrink: 0;
-  border: 1px solid #888888;
+  border: none;
   border-radius: 3px;
 }
 
@@ -1070,4 +1070,8 @@ body.guide-page {
   .atlas-page canvas {
     touch-action: none;
   }
+}
+
+.quiz-answer-details.quiz-extra-hint {
+  color: #ffcc44;
 }

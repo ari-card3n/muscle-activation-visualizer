@@ -923,6 +923,104 @@ function loadQuestion() {
 // SUBMIT ANSWER
 // =====================================
 
+function addMistakeHints(question, correctAnswers, userAnswers) {
+
+  // Check whether agonists and antagonists have been confused
+  if (question.role === "all") {
+
+    const agonistAsAntagonist = [...correctAnswers.values()].some(
+      answer =>
+        answer.role === "agonists" &&
+        userAnswers.has(`antagonists:${normalizeAnswer(answer.name)}`)
+    );
+
+    const antagonistAsAgonist = [...correctAnswers.values()].some(
+      answer =>
+        answer.role === "antagonists" &&
+        userAnswers.has(`agonists:${normalizeAnswer(answer.name)}`)
+    );
+
+    if (agonistAsAntagonist && antagonistAsAgonist) {
+      addAnswerDetail(
+        "Recheck the definitions of agonists and antagonists!",
+        true
+      );
+    }
+  }
+
+  // Find required muscles that were not selected at all
+  const selectedNames = new Set(
+    [...userAnswers.values()].map(answer =>
+      normalizeAnswer(answer.name)
+    )
+  );
+
+  const missingNames = new Set(
+    [...correctAnswers.values()]
+      .map(answer => normalizeAnswer(answer.name))
+      .filter(name => !selectedNames.has(name))
+  );
+
+  // Muscle location hints
+  if (missingNames.has("levator scapulae")) {
+    addAnswerDetail(
+      "Levator scapulae: Check the side of the neck!",
+      true
+    );
+  }
+
+  if (missingNames.has("serratus anterior")) {
+    addAnswerDetail(
+      "Serratus anterior: Check the side of the torso under the armpit!",
+      true
+    );
+  }
+
+  // Exercise-specific hints
+  if (
+    question.exercise.toLowerCase().includes("shoulder press") &&
+    missingNames.has("gluteus maximus")
+  ) {
+    addAnswerDetail(
+      "Glutes: Remember that the exercise is standing!",
+      true
+    );
+  }
+
+  if (
+    /pull[\s-]?up/i.test(question.exercise) &&
+    (question.role === "agonists" || question.role === "all") &&
+    userAnswers.has("agonists:biceps brachii") &&
+    !correctAnswers.has("agonists:biceps brachii")
+  ) {
+    addAnswerDetail(
+      "You might be confusing a pull-up with a chin-up.",
+      true
+    );
+  }
+  if (question.role === "agonists" || question.role === "all") {
+
+    const exerciseName = question.exercise.toLowerCase();
+
+    const isHammerCurl = exerciseName.includes("hammer curl");
+    const isBicepCurl = /biceps?\s+curl/i.test(exerciseName);
+
+    const bicepsSelected = userAnswers.has("agonists:biceps brachii");
+    const brachialisSelected = userAnswers.has("agonists:brachialis");
+    const brachioradialisSelected = userAnswers.has("agonists:brachioradialis");
+
+    if (
+      (isHammerCurl && bicepsSelected) ||
+      (isBicepCurl && (brachialisSelected || brachioradialisSelected))
+    ) {
+      addAnswerDetail(
+        "You might be confusing standard and hammer curls.",
+        true
+      );
+    }
+  }
+}
+
 function submitAnswer() {
 
   if (questions.length === 0 || !model) return;
@@ -1049,6 +1147,10 @@ function submitAnswer() {
 
   }
 
+  if (!isCorrect) {
+    addMistakeHints(question, correctAnswers, userAnswers);
+  }
+
 }
 
 
@@ -1056,16 +1158,17 @@ function submitAnswer() {
 // DISPLAY ANSWER DETAILS
 // =====================================
 
-function addAnswerDetail(message) {
-
+function addAnswerDetail(message, isHint = false) {
   const detail = document.createElement("div");
 
   detail.className = "quiz-answer-details";
 
+  if (isHint) {
+    detail.classList.add("quiz-extra-hint");
+  }
+
   detail.textContent = message;
-
   quizFeedback.appendChild(detail);
-
 }
 
 
@@ -1105,9 +1208,9 @@ quizModeButton.addEventListener("click", () => {
 
   allRolesMode = !allRolesMode;
 
-  quizModeButton.textContent = allRolesMode
-    ? "Current Quiz Mode: All Roles"
-    : "Current Quiz Mode: Single Role";
+  quizModeButton.innerHTML = allRolesMode
+    ? "Switch Quiz Mode<br><br>(Current Mode: All Roles)"
+    : "Switch Quiz Mode<br><br>(Current Mode: Single Role)";
 
   quizModeButton.classList.toggle(
     "active",
